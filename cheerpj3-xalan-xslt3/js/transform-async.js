@@ -56,7 +56,7 @@ async function transform(input, xslt, inputType, inputUri, xsltUri, outputUri) {
         postMessage({ type: 'error', message: 'Parsing failed: ' + await e.getMessage() });
         return;
       }
-      else if (e instanceof JException) {
+      else if (e instanceof JException || e instanceof JError) {
         
         var errorWriter = await new StringWriter();
         

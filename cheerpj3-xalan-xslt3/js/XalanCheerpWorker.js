@@ -37,6 +37,8 @@ var URI = null;
 
 var JException = null;
 
+var JError = null;
+
 var JTransformerException = null;
 
 var ErrorListenerImplementationClass = null;
@@ -62,6 +64,8 @@ var xalanInitialized = false;
   postMessage({ type: 'message', message : 'hide', id : 'cheerpj3-load-indicator' });
 
   JException = await lib.java.lang.Exception;
+
+  JError = await lib.java.lang.Error;
   
   JTransformerException = await lib.javax.xml.transform.TransformerException;
   
