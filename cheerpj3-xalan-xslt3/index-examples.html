@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="css/ace-fiddle.css">
 
 	<script>
-    var samplesEvaluated = false, samplesToEvaluate = false;
+    var samplesEvaluated = false, samplesToEvaluate = false, transformRunning = false;
     var xalanLoaded = false;
     var samplesLoaded = {
       inputLoaded : false,
@@ -37,7 +37,8 @@
     var inputFileName = inputFileInput != null ? inputFileInput.value : '';
     var inputBaseURI = inputFileName != '' && gistId != null ? new URL(inputFileName, gistBaseURI).href : 'urn:from-string';
     var codeBaseURI = codeFileName != '' && gistId != null ? new URL(codeFileName, gistBaseURI).href : 'urn:from-string';
-    if (codeType === 'XSLT' && xalanLoaded) {
+    if (codeType === 'XSLT' && xalanLoaded && !transformRunning) {
+      transformRunning = true;
       transform(inputType !== 'None' ? inputEditor.session.getValue() : null, codeEditor.session.getValue(), inputType, codeBaseURI, inputBaseURI, document.getElementById('results'));
     }
 /*
@@ -117,6 +118,7 @@
 	saxonWorker.onmessage = e => {
     if (e.data.type === 'result') {
       var results = e.data.results;
+      transformRunning = false;
       renderResults(results, document.querySelector('#results'));
       if (samplesToEvaluate) {
         samplesEvaluated = true;
